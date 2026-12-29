@@ -36,7 +36,7 @@ html[data-theme=dark]{
 html[data-theme=light]{
   --bg:#EEF3F8;--bg2:#E2E8F0;--card:#FFFFFF;--card2:#F7FAFC;--hover:#E8F7F5;--line:rgba(15,23,42,.10);--line2:rgba(15,23,42,.18);
   --ink:#0F172A;--dim:#475569;--dim2:#7A8699;--acc:#0D9488;--acc2:#0F766E;--accInk:#FFFFFF;
-  --S:#B45309;--V:#DC2626;--A:#0369A1;--Sbg:rgba(234,179,8,.16);--Vbg:rgba(220,38,38,.10);--chip:rgba(15,23,42,.06);
+  --S:#EAB308;--V:#DC2626;--A:#0369A1;--Sbg:#FEF08A;--Smk:#FDE047;--Vbg:rgba(220,38,38,.10);--chip:rgba(15,23,42,.06);
   --glow1:rgba(20,184,166,.12);--glow2:rgba(99,102,241,.08);--bar:rgba(238,243,248,.86);--shadow:0 8px 24px -16px rgba(15,23,42,.35);
   color-scheme:light;
 }
@@ -128,6 +128,9 @@ ol.sents{list-style:none;padding:4px 0 0}
 .imi span.V{background:var(--Vbg);color:var(--V)}
 body.order .imi{display:flex}
 body.order .en .S{color:var(--S)}
+/* ライト: 白地で黄色の文字は読みにくいので、黄色の蛍光ペン＋濃い文字で主語を示す */
+html[data-theme=light] body.order .en .S{color:var(--ink);background:linear-gradient(transparent 38%,var(--Smk) 38%,var(--Smk) 96%,transparent 96%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+html[data-theme=light] .imi span.S{color:var(--ink)}
 body.order .en .V{color:var(--V)}
 body.order .en .A{color:var(--A)}
 .say{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--dim2)}
