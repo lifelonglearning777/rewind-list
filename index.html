@@ -244,7 +244,6 @@ mark{background:rgba(250,204,21,.35);color:inherit;border-radius:3px;padding:0 1
     </div>
     <div class="legend"><span><i style="background:var(--S)"></i>主語</span><span><i style="background:var(--V)"></i>動詞</span><span><i style="background:var(--A)"></i>助動詞・否定</span></div>
     <ol class="sents" id="sents"></ol>
-    <button class="next" id="nextCard"></button>
     <p class="foot">英文はすべてREWINDのために作ったオリジナルの英文です。教科書の本文ではありません。<br>「英語の語順」をオンにすると、主語・動詞・助動詞に色がつき、英語の順に区切った日本語が出ます。</p>
   </section>
 
@@ -388,9 +387,7 @@ function showSet(p,flashIdx){
   $('prevBtn').disabled=!prev; $('nextBtn').disabled=!next;
   $('prevBtn').onclick=function(){ if(prev) go(prev.id,true); };
   $('nextBtn').onclick=function(){ if(next) go(next.id,true); };
-  var nc=$('nextCard');
-  if(next){ nc.style.display=''; nc.innerHTML='<span><small>NEXT · '+esc(next.g+' '+next.code)+'</small><b>'+tHTML(next)+'</b></span><svg class="ar" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9.5 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'; nc.onclick=function(){ go(next.id,true); }; }
-  else nc.style.display='none';
+  // 下の「NEXT」のカードはなし（2026-12-30 Sayaka）。次へは右上の前・次ボタンで
   document.title=p.g+' '+p.code+'｜'+p.t+' - REWIND 英文リスト';
   window.scrollTo(0,0);
   if(flashIdx!=null){ var li=$('sents').children[flashIdx]; if(li){ setTimeout(function(){ li.scrollIntoView({block:'center'}); li.classList.add('flash'); setTimeout(function(){ li.classList.remove('flash'); },1800); },30); } }
