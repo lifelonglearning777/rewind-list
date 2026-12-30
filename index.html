@@ -146,6 +146,13 @@ html[data-theme=light] body.order .en .A{background:var(--Abg)}
 html[data-theme=light] body.order .en .jr{border-top-right-radius:0;border-bottom-right-radius:0;padding-right:0;margin-right:0}
 html[data-theme=light] body.order .en .jl{border-top-left-radius:0;border-bottom-left-radius:0;padding-left:0;margin-left:0}
 html[data-theme=light] .imi span.S,html[data-theme=light] .imi span.V,html[data-theme=light] .imi span.A{color:var(--ink)}
+/* 線でも表示（2026-12-30 Sayaka）：オンのときだけ、色に加えて 動詞＝実線・助動詞と否定＝点線 の下線。主語は今のまま */
+body.order.line .en .V,body.order.line .imi span.V,body.line .legend .lv b{-webkit-text-decoration-line:underline;text-decoration-line:underline;-webkit-text-decoration-style:solid;text-decoration-style:solid;text-decoration-thickness:2px;text-underline-offset:3px}
+body.order.line .en .A,body.order.line .imi span.A,body.line .legend .la b{-webkit-text-decoration-line:underline;text-decoration-line:underline;-webkit-text-decoration-style:dotted;text-decoration-style:dotted;text-decoration-thickness:2.5px;text-underline-offset:3px}
+body.order.line .imi span.V,body.order.line .imi span.A{text-underline-offset:2px}
+.legend b{font-weight:inherit}
+.chip.off{opacity:.45}
+@media (max-width:374px){ .chip{padding:0 8px;gap:5px} }
 .say{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--dim2)}
 .say:hover{color:var(--ink)}
 .say.on{color:var(--acc2);background:var(--hover)}
@@ -237,14 +244,15 @@ mark{background:rgba(250,204,21,.35);color:inherit;border-radius:3px;padding:0 1
     <div class="tools">
       <button class="chip" id="orderBtn" aria-pressed="false"><i></i><span class="l">英語の語順</span><span class="s">語順</span></button>
       <button class="chip" id="hideBtn" aria-pressed="false"><i></i><span class="l">日本語をかくす</span><span class="s">訳かくす</span></button>
+      <button class="chip" id="lineBtn" aria-pressed="false"><i></i><span class="l">線でも表示</span><span class="s">線でも表示</span></button>
       <div class="nav">
         <button class="nb" id="prevBtn" aria-label="前のセット"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M14.5 6l-6 6 6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>前</span></button>
         <button class="nb" id="nextBtn" aria-label="次のセット"><span>次</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9.5 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </div>
-    <div class="legend"><span><i style="background:var(--S)"></i>主語</span><span><i style="background:var(--V)"></i>動詞</span><span><i style="background:var(--A)"></i>助動詞・否定</span></div>
+    <div class="legend"><span><i style="background:var(--S)"></i>主語</span><span class="lv"><i style="background:var(--V)"></i><b>動詞</b></span><span class="la"><i style="background:var(--A)"></i><b>助動詞・否定</b></span></div>
     <ol class="sents" id="sents"></ol>
-    <p class="foot">英文はすべてREWINDのために作ったオリジナルの英文です。教科書の本文ではありません。<br>「英語の語順」をオンにすると、主語・動詞・助動詞に色がつき、英語の順に区切った日本語が出ます。</p>
+    <p class="foot">英文はすべてREWINDのために作ったオリジナルの英文です。教科書の本文ではありません。<br>「英語の語順」をオンにすると、主語・動詞・助動詞に色がつき、英語の順に区切った日本語が出ます。<br>「線でも表示」をオンにすると、動詞に線、助動詞・否定に点線もつきます。</p>
   </section>
 
   <section class="view" id="search">
@@ -263,7 +271,7 @@ var TSEG=["絵をかく子、|ギターに|あこがれる", "羊の国から|�
 'use strict';
 function $(id){ return document.getElementById(id); }
 var KEY='rewind-list-v3', TKEY='rewind-list-theme';
-var ST={g:'中1',hide:true,order:true};
+var ST={g:'中1',hide:true,order:true,line:false};
 try{ var sv=JSON.parse(localStorage.getItem(KEY)||'null'); if(sv){ for(var k in ST) if(k in sv) ST[k]=sv[k]; } else { var o=JSON.parse(localStorage.getItem('rewind-list-v2')||'null'); if(o&&o.g) ST.g=o.g; } }catch(e){}
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(ST)); }catch(e){} }
 
@@ -401,10 +409,12 @@ function paintChips(){
   document.body.classList.toggle('hide',ST.hide); document.body.classList.toggle('order',ST.order);
   $('hideBtn').classList.toggle('on',ST.hide); $('hideBtn').setAttribute('aria-pressed',ST.hide);
   $('orderBtn').classList.toggle('on',ST.order); $('orderBtn').setAttribute('aria-pressed',ST.order);
+  document.body.classList.toggle('line',ST.line); $('lineBtn').classList.toggle('on',ST.line); $('lineBtn').setAttribute('aria-pressed',ST.line); $('lineBtn').classList.toggle('off',!ST.order);
   if(!ST.hide) [].forEach.call(document.querySelectorAll('.jp.open'),function(j){ j.classList.remove('open'); });
 }
 $('hideBtn').onclick=function(){ ST.hide=!ST.hide; save(); paintChips(); };
 $('orderBtn').onclick=function(){ ST.order=!ST.order; save(); paintChips(); };
+$('lineBtn').onclick=function(){ ST.line=!ST.line; save(); paintChips(); };
 
 // ---------- 画面の切りかえ（アドレスの # でセットを開く） ----------
 var pushed=false;
